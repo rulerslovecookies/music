@@ -54,13 +54,13 @@ data = [
 # price greater than 50. Then print how many items there were.
 # ------------------------------------------------------------
 
-orders=0
-for order in data:
-    for item in order['items']:
-        if item['price']>50:
-            orders+=1
-            print(order['name'],item['sku'],item['price'])
-print(orders)
+# orders=0
+# for order in data:
+#     for item in order['items']:
+#         if item['price']>50:
+#             orders+=1
+#             print(order['name'],item['sku'],item['price'])
+# print(orders)
 
 
 # ------------------------------------------------------------
@@ -71,14 +71,18 @@ print(orders)
 # have a weight? What type of data is weight stored as?
 # ------------------------------------------------------------
 weight=0
+count_item=0
 for order in data:
     try: 
-        for item in order['weight']:
-            weight= float(item['weight'])
+        for item in order["items"]:
+            if 'weight' in item:
+                count_item+=1
+                weight+=float(item['weight'])
+
     except KeyError:
         continue
-
-print()
+average= weight/count_item
+print(average)
 # ------------------------------------------------------------
 # Q3. Finding the maximum
 # Print the sku of the most expensive item, its price, and the
