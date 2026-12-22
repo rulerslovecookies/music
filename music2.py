@@ -14,3 +14,7 @@ image.show()
 pygame.mixer.music.play()
 while pygame.mixer.music.get_busy():
     pygame.time.Clock().tick(10)
+pygame.mixer.music.load("The Kid LAROI - NIGHTS LIKE THIS (Lyrics).mp3")
+image2=Image.open("nights.jpg")
+image2.show()
+pygame.mixer.music.load()
